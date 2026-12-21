@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSK 1 Thực Chiến — Nghe Nói Đọc</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #f43f5e;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .speed-control select {
+      background: transparent;
+      color: var(--primary);
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    /* Container */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px env(safe-area-inset-bottom, 8px);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn span.icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-intro {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(244, 63, 94, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-intro h2 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .section-intro p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    /* Controls Bar */
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .toggle-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-btn.on {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .card.learned {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .vocab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hanzi {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .pinyin {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    body.hide-pinyin .pinyin {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.hide-pinyin .pinyin:hover,
+    body.hide-pinyin .pinyin.reveal {
+      filter: none;
+    }
+
+    .meaning {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .example-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .icon-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.speak {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--primary);
+    }
+
+    .icon-btn.check.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #0f172a;
+    }
+
+    /* Pinyin Grid */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tone-card:active {
+      border-color: var(--primary);
+    }
+
+    .tone-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .tone-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sound-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sound-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sound-btn strong {
+      color: var(--warning);
+      font-size: 1.05rem;
+    }
+
+    .sound-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Dialogue Card */
+    .dialogue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      gap: 10px;
+    }
+
+    .dialogue-line:last-child {
+      border-bottom: none;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .role-a { background: rgba(56, 189, 248, 0.2); color: var(--primary); }
+    .role-b { background: rgba(244, 63, 94, 0.2); color: var(--accent); }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .quiz-hanzi {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .quiz-opt {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: #0f172a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .audio-warn {
+      display: none;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--warning);
+      color: #fde68a;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    /* Pronunciation Checker */
+    .icon-btn.mic {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: var(--accent);
+    }
+    .icon-btn.mic.recording {
+      background: var(--accent);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .pron-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .pron-modal-backdrop.open {
+      display: flex;
+    }
+    .pron-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      padding: 18px;
+      animation: fadeIn 0.2s ease;
+    }
+    .pron-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pron-target-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .pron-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .pron-col {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .pron-col .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pron-col .val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-height: 28px;
+    }
+    .char-ok { color: var(--success); }
+    .char-bad { color: var(--accent); text-decoration: underline wavy; }
+    .score-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .score-high { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .score-mid { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+    .score-low { background: rgba(244, 63, 94, 0.2); color: var(--accent); }
+    .mic-big-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .mic-big-btn.listening {
+      background: #e11d48;
+      animation: pulse 1s infinite;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>HSK 1 Thực Chiến</h1>
+        <p>Nghe • Nói • Đọc (Không viết tay)</p>
+      </div>
+      <div class="speed-control">
+        <span>Tốc độ:</span>
+        <select id="speechRate">
+          <option value="0.65">0.65x</option>
+          <option value="0.8" selected>0.8x</option>
+          <option value="1.0">1.0x</option>
+          <option value="1.2">1.2x</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="audioWarn" class="audio-warn">
+      Trình duyệt này chưa có giọng đọc tiếng Trung (zh-CN). Trên iPhone/iPad mở bằng Safari hoặc Chrome là có sẵn, nếu chưa có hãy vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung.
+    </div>
+
+    <!-- TAB 1: PINYIN -->
+    <section id="tab-pinyin" class="tab-section active">
+      <div class="section-intro">
+        <h2>Tuần 1: Phá băng Pinyin & 4 Thanh điệu</h2>
+        <p>Bấm vào từng thẻ để nghe mẫu và đọc nhại theo. Đọc to cho người yêu nghe sửa 4 thanh điệu — chuẩn từ tuần này thì về sau nói mới ra tiếng Trung.</p>
+      </div>
+
+      <h3 style="font-size:0.95rem; margin-bottom:10px;">1. Bốn thanh điệu (Nghe & Nhại)</h3>
+      <div class="tone-grid">
+        <div class="tone-card" onclick="speak('妈')">
+          <div class="tone-big">mā (1)</div>
+          <div class="tone-desc">Ngang cao, đều (mẹ)</div>
+        </div>
+        <div class="tone-card" onclick="speak('麻')">
+          <div class="tone-big">má (2)</div>
+          <div class="tone-desc">Lên dứt khoát như dấu sắc (tê)</div>
+        </div>
+        <div class="tone-card" onclick="speak('马')">
+          <div class="tone-big">mǎ (3)</div>
+          <div class="tone-desc">Hạ thấp rồi lên nhẹ (ngựa)</div>
+        </div>
+        <div class="tone-card" onclick="speak('骂')">
+          <div class="tone-big">mà (4)</div>
+          <div class="tone-desc">Rơi mạnh từ cao xuống (mắng)</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.95rem; margin:16px 0 10px;">2. Các cặp âm người Việt hay sai nhất</h3>
+      <div id="soundPairsList"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 style="font-size:0.92rem; color:var(--warning); margin-bottom:6px;">Mẹo gõ chữ (Thay cho viết tay)</h3>
+        <p style="font-size:0.85rem; color:#cbd5e1;">Trên iPhone: Vào <strong>Cài đặt → Cài đặt chung → Bàn phím → Thêm bàn phím mới → Tiếng Trung (Giản thể) → Pinyin</strong>. Gõ không cần dấu thanh (ví dụ gõ <code>nihao</code> sẽ hiện <strong>你好</strong>). Luyện gõ để mắt tự nhớ mặt chữ.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCAB -->
+    <section id="tab-vocab" class="tab-section">
+      <div class="section-intro">
+        <h2>Kho 150+ Từ vựng lõi HSK 1</h2>
+        <p>Học theo chủ đề giao tiếp thực tế. Bấm <strong>🔊</strong> để nghe từ hoặc ví dụ, bấm <strong>✓</strong> để đánh dấu đã thuộc (tự lưu trên máy).</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar-bg"><div id="vocabProgressFill" class="progress-bar-fill"></div></div>
+        <div id="vocabProgressText" class="progress-text">0 / 0 đã thuộc</div>
+      </div>
+
+      <div class="controls-row">
+        <input id="vocabSearch" class="search-input" type="text" placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa..." />
+        <button id="togglePinyinBtn" class="toggle-btn" onclick="togglePinyin()">Ẩn Pinyin</button>
+      </div>
+
+      <div id="vocabChips" class="chips"></div>
+      <div id="vocabList"></div>
+    </section>
+
+    <!-- TAB 3: PHRASES -->
+    <section id="tab-phrases" class="tab-section">
+      <div class="section-intro">
+        <h2>30 Mẫu câu sinh tồn thực chiến</h2>
+        <p>Không cần dịch từng từ. Thuộc nguyên cụm này là đủ chào hỏi, ăn uống, mua sắm, hỏi giá và nhắn tin cơ bản ngay lập tức.</p>
+      </div>
+      <div id="phraseChips" class="chips"></div>
+      <div id="phrasesList"></div>
+    </section>
+
+    <!-- TAB 4: DIALOGUES -->
+    <section id="tab-dialogue" class="tab-section">
+      <div class="section-intro">
+        <h2>5 Kịch bản thực hành với người yêu</h2>
+        <p>Giao kèo: Trong 5 phút tập nói, <strong>cấm trả lời bằng tiếng Việt</strong>. Bấm loa để nghe mẫu từng câu rồi đóng vai A/B.</p>
+      </div>
+      <div id="dialoguesList"></div>
+    </section>
+
+    <!-- TAB 5: QUIZ -->
+    <section id="tab-quiz" class="tab-section">
+      <div class="section-intro">
+        <h2>Phản xạ Nghe & Đọc (Cắt Pinyin)</h2>
+        <p>Luyện tai và mắt không phụ thuộc Pinyin. Chọn chế độ Nghe chọn nghĩa hoặc Nhìn chữ chọn nghĩa.</p>
+      </div>
+      <div class="controls-row" style="justify-content:center;">
+        <button id="modeListen" class="toggle-btn on" onclick="setQuizMode('listen')">🎧 Nghe phản xạ</button>
+        <button id="modeRead" class="toggle-btn" onclick="setQuizMode('read')">👁️ Đọc mặt chữ</button>
+      </div>
+      <div id="quizContainer" class="quiz-box"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-pinyin" onclick="switchTab(this)">
+      <span class="icon">🗣️</span><span>Pinyin</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-vocab" onclick="switchTab(this)">
+      <span class="icon">📚</span><span>Từ vựng</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-phrases" onclick="switchTab(this)">
+      <span class="icon">💬</span><span>Mẫu câu</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-dialogue" onclick="switchTab(this)">
+      <span class="icon">🎭</span><span>Hội thoại</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-quiz" onclick="switchTab(this)">
+      <span class="icon">⚡</span><span>Phản xạ</span>
+    </button>
+  </nav>
+
+  <script>
+    // --- DATA ---
+    const SOUND_PAIRS = [
+      [
+        { label: "b (pờ không bật hơi)", word: "八", pinyin: "bā", note: "Đọc nhẹ như chữ p/b tiếng Việt" },
+        { label: "p (pờ bật hơi mạnh)", word: "怕", pinyin: "pà", note: "Phả hơi mạnh qua môi" }
+      ],
+      [
+        { label: "d (tờ không bật hơi)", word: "大", pinyin: "dà", note: "Đọc gần như 't' không bật hơi" },
+        { label: "t (thờ bật hơi)", word: "他", pinyin: "tā", note: "Bật hơi mạnh như 'th' gắt" }
+      ],
+      [
+        { label: "g (cờ không bật hơi)", word: "狗", pinyin: "gǒu", note: "Giống chữ 'c/k' nhẹ" },
+        { label: "k (khờ bật hơi)", word: "口", pinyin: "kǒu", note: "Đẩy hơi mạnh từ cuống họng" }
+      ],
+      [
+        { label: "z (đầu lưỡi thẳng)", word: "在", pinyin: "zài", note: "Răng khép, đọc gần 'ch/dz'" },
+        { label: "zh (cong lưỡi lên)", word: "找", pinyin: "zhǎo", note: "Cong lưỡi chạm vòm trên" }
+      ],
+      [
+        { label: "c (thẳng + bật hơi)", word: "菜", pinyin: "cài", note: "Xì hơi mạnh qua kẽ răng" },
+        { label: "ch (cong + bật hơi)", word: "吃", pinyin: "chī", note: "Cong lưỡi và bật hơi mạnh" }
+      ],
+      [
+        { label: "s (thẳng, như 'x' nhẹ)", word: "三", pinyin: "sān", note: "Đầu lưỡi thẳng sát răng" },
+        { label: "sh (cong lưỡi, nặng)", word: "山", pinyin: "shān", note: "Cong lưỡi như 's' nặng" }
+      ],
+      [
+        { label: "j (môi dẹt, không bật)", word: "家", pinyin: "jiā", note: "Khóe miệng kéo ngang" },
+        { label: "q (môi dẹt + bật hơi)", word: "去", pinyin: "qù", note: "Bật hơi mạnh từ kẽ răng" }
+      ],
+      [
+        { label: "x (xì nhẹ, môi dẹt)", word: "小", pinyin: "xiǎo", note: "Đọc mềm hơn 'sh'" },
+        { label: "r (cong lưỡi, rung nhẹ)", word: "人", pinyin: "rén", note: "Gần như 'gi/r' cong lưỡi" }
+      ]
+    ];
+
+    const VOCAB = [
+      // Đại từ & Xưng hô
+      { c: "我", p: "wǒ", m: "tôi, tao, mình", cat: "Xưng hô", ex: "我是越南人。", exm: "Tôi là người Việt Nam." },
+      { c: "你", p: "nǐ", m: "bạn, mày, em/anh", cat: "Xưng hô", ex: "你好！", exm: "Xin chào!" },
+      { c: "他", p: "tā", m: "anh ấy", cat: "Xưng hô", ex: "他是谁？", exm: "Anh ấy là ai?" },
+      { c: "她", p: "tā", m: "cô ấy", cat: "Xưng hô", ex: "她很漂亮。", exm: "Cô ấy rất đẹp." },
+      { c: "我们", p: "wǒmen", m: "chúng tôi, chúng ta", cat: "Xưng hô", ex: "我们走吧。", exm: "Chúng ta đi thôi." },
+      { c: "这", p: "zhè", m: "này, đây", cat: "Xưng hô", ex: "这是什么？", exm: "Đây là cái gì?" },
+      { c: "那", p: "nà", m: "kia, đó", cat: "Xưng hô", ex: "那是我的。", exm: "Kia là của tôi." },
+      { c: "谁", p: "shéi", m: "ai", cat: "Xưng hô", ex: "他是谁？", exm: "Anh ấy là ai?" },
+      { c: "什么", p: "shénme", m: "cái gì", cat: "Xưng hô", ex: "你叫什么？", exm: "Bạn tên gì?" },
+      { c: "哪", p: "nǎ", m: "nào", cat: "Xưng hô", ex: "哪国人？", exm: "Người nước nào?" },
+      { c: "哪儿", p: "nǎr", m: "ở đâu", cat: "Xưng hô", ex: "你在哪儿？", exm: "Bạn đang ở đâu?" },
+      { c: "怎么", p: "zěnme", m: "như thế nào, sao", cat: "Xưng hô", ex: "怎么走？", exm: "Đi như thế nào?" },
+      { c: "多少", p: "duōshao", m: "bao nhiêu (trên 10)", cat: "Xưng hô", ex: "这个多少钱？", exm: "Cái này bao nhiêu tiền?" },
+      { c: "几", p: "jǐ", m: "mấy (dưới 10)", cat: "Xưng hô", ex: "几点了？", exm: "Mấy giờ rồi?" },
+      { c: "人", p: "rén", m: "người", cat: "Xưng hô", ex: "越南人", exm: "Người Việt Nam" },
+      { c: "名字", p: "míngzi", m: "tên", cat: "Xưng hô", ex: "我叫阿豪。", exm: "Tôi tên Hào." },
+      { c: "朋友", p: "péngyou", m: "bạn bè", cat: "Xưng hô", ex: "好朋友", exm: "Bạn tốt" },
+      { c: "先生", p: "xiānsheng", m: "anh, ông", cat: "Xưng hô", ex: "王先生", exm: "Anh Vương" },
+      { c: "小姐", p: "xiǎojiě", m: "cô, chị", cat: "Xưng hô", ex: "李小姐", exm: "Cô Lý" },
+      { c: "爸爸", p: "bàba", m: "bố", cat: "Xưng hô", ex: "我爸爸", exm: "Bố tôi" },
+      { c: "妈妈", p: "māma", m: "mẹ", cat: "Xưng hô", ex: "我妈妈", exm: "Mẹ tôi" },
+      { c: "儿子", p: "érzi", m: "con trai", cat: "Xưng hô", ex: "他儿子", exm: "Con trai anh ấy" },
+      { c: "女儿", p: "nǚ'ér", m: "con gái", cat: "Xưng hô", ex: "她女儿", exm: "Con gái cô ấy" },
+      { c: "老师", p: "lǎoshī", m: "giáo viên", cat: "Xưng hô", ex: "张老师", exm: "Cô/Thầy Trương" },
+      { c: "学生", p: "xuésheng", m: "học sinh, sinh viên", cat: "Xưng hô", ex: "我是学生。", exm: "Tôi là học sinh." },
+      { c: "同学", p: "tóngxué", m: "bạn học", cat: "Xưng hô", ex: "我的同学", exm: "Bạn học của tôi" },
+      { c: "医生", p: "yīshēng", m: "bác sĩ", cat: "Xưng hô", ex: "看医生", exm: "Đi khám bác sĩ" },
+
+      // Số đếm & Tiền
+      { c: "一", p: "yī", m: "số 1", cat: "Số & Tiền", ex: "一个", exm: "Một cái" },
+      { c: "二", p: "èr", m: "số 2", cat: "Số & Tiền", ex: "十二", exm: "Mười hai" },
+      { c: "三", p: "sān", m: "số 3", cat: "Số & Tiền", ex: "三点", exm: "Ba giờ" },
+      { c: "四", p: "sì", m: "số 4", cat: "Số & Tiền", ex: "四月", exm: "Tháng tư" },
+      { c: "五", p: "wǔ", m: "số 5", cat: "Số & Tiền", ex: "五块", exm: "5 tệ" },
+      { c: "六", p: "liù", m: "số 6", cat: "Số & Tiền", ex: "六月", exm: "Tháng sáu" },
+      { c: "七", p: "qī", m: "số 7", cat: "Số & Tiền", ex: "七天", exm: "Bảy ngày" },
+      { c: "八", p: "bā", m: "số 8", cat: "Số & Tiền", ex: "八月", exm: "Tháng tám" },
+      { c: "九", p: "jiǔ", m: "số 9", cat: "Số & Tiền", ex: "九点", exm: "Chín giờ" },
+      { c: "十", p: "shí", m: "số 10", cat: "Số & Tiền", ex: "十块", exm: "10 tệ" },
+      { c: "零", p: "líng", m: "số 0", cat: "Số & Tiền", ex: "二零二六", exm: "2026" },
+      { c: "钱", p: "qián", m: "tiền", cat: "Số & Tiền", ex: "多少钱？", exm: "Bao nhiêu tiền?" },
+      { c: "块", p: "kuài", m: "tệ, đồng (khẩu ngữ)", cat: "Số & Tiền", ex: "十块钱", exm: "Mười tệ" },
+      { c: "买", p: "mǎi", m: "mua", cat: "Số & Tiền", ex: "我想买这个。", exm: "Tôi muốn mua cái này." },
+      { c: "商店", p: "shāngdiàn", m: "cửa hàng", cat: "Số & Tiền", ex: "去商店", exm: "Đi cửa hàng" },
+      { c: "东西", p: "dōngxi", m: "đồ vật, thứ", cat: "Số & Tiền", ex: "买东西", exm: "Mua đồ" },
+      { c: "个", p: "gè", m: "cái (lượng từ chung)", cat: "Số & Tiền", ex: "一个苹果", exm: "Một quả táo" },
+      { c: "些", p: "xiē", m: "một vài, những", cat: "Số & Tiền", ex: "这些", exm: "Những cái này" },
+      { c: "本", p: "běn", m: "cuốn (sách)", cat: "Số & Tiền", ex: "一本书", exm: "Một cuốn sách" },
+
+      // Thời gian
+      { c: "今天", p: "jīntiān", m: "hôm nay", cat: "Thời gian", ex: "今天很冷。", exm: "Hôm nay rất lạnh." },
+      { c: "明天", p: "míngtiān", m: "ngày mai", cat: "Thời gian", ex: "明天见！", exm: "Mai gặp nhé!" },
+      { c: "昨天", p: "zuótiān", m: "hôm qua", cat: "Thời gian", ex: "昨天去北京", exm: "Hôm qua đi Bắc Kinh" },
+      { c: "现在", p: "xiànzài", m: "bây giờ", cat: "Thời gian", ex: "现在几点？", exm: "Bây giờ mấy giờ?" },
+      { c: "点", p: "diǎn", m: "giờ", cat: "Thời gian", ex: "八点", exm: "8 giờ" },
+      { c: "分钟", p: "fēnzhōng", m: "phút", cat: "Thời gian", ex: "等五分钟", exm: "Chờ 5 phút" },
+      { c: "上午", p: "shàngwǔ", m: "buổi sáng", cat: "Thời gian", ex: "上午好", exm: "Chào buổi sáng" },
+      { c: "中午", p: "zhōngwǔ", m: "buổi trưa", cat: "Thời gian", ex: "中午吃饭", exm: "Trưa ăn cơm" },
+      { c: "下午", p: "xiàwǔ", m: "buổi chiều", cat: "Thời gian", ex: "下午见", exm: "Chiều gặp" },
+      { c: "年", p: "nián", m: "năm", cat: "Thời gian", ex: "今年", exm: "Năm nay" },
+      { c: "月", p: "yuè", m: "tháng", cat: "Thời gian", ex: "十二月", exm: "Tháng 12" },
+      { c: "日 / 号", p: "rì / hào", m: "ngày", cat: "Thời gian", ex: "几号？", exm: "Ngày mấy?" },
+      { c: "星期", p: "xīngqī", m: "tuần, thứ", cat: "Thời gian", ex: "星期一", exm: "Thứ hai" },
+      { c: "时候", p: "shíhou", m: "khi, lúc", cat: "Thời gian", ex: "什么时候？", exm: "Khi nào?" },
+
+      // Ăn uống
+      { c: "吃", p: "chī", m: "ăn", cat: "Ăn uống", ex: "你想吃什么？", exm: "Bạn muốn ăn gì?" },
+      { c: "喝", p: "hē", m: "uống", cat: "Ăn uống", ex: "喝水", exm: "Uống nước" },
+      { c: "水", p: "shuǐ", m: "nước", cat: "Ăn uống", ex: "一杯水", exm: "Một cốc nước" },
+      { c: "茶", p: "chá", m: "trà", cat: "Ăn uống", ex: "喝茶", exm: "Uống trà" },
+      { c: "米饭", p: "mǐfàn", m: "cơm", cat: "Ăn uống", ex: "吃米饭", exm: "Ăn cơm" },
+      { c: "菜", p: "cài", m: "món ăn, rau", cat: "Ăn uống", ex: "中国菜", exm: "Món Trung Quốc" },
+      { c: "水果", p: "shuǐguǒ", m: "trái cây", cat: "Ăn uống", ex: "吃水果", exm: "Ăn trái cây" },
+      { c: "苹果", p: "píngguǒ", m: "quả táo", cat: "Ăn uống", ex: "买苹果", exm: "Mua táo" },
+      { c: "杯子", p: "bēizi", m: "cốc, ly", cat: "Ăn uống", ex: "我的杯子", exm: "Cốc của tôi" },
+      { c: "饭店", p: "fàndiàn", m: "quán ăn, nhà hàng", cat: "Ăn uống", ex: "去饭店", exm: "Đi nhà hàng" },
+      { c: "饿", p: "è", m: "đói (khẩu ngữ hay dùng)", cat: "Ăn uống", ex: "我饿了！", exm: "Tôi đói rồi!" },
+
+      // Động từ lõi
+      { c: "是", p: "shì", m: "là", cat: "Động từ", ex: "我是中国人。", exm: "Tôi là người Trung Quốc." },
+      { c: "有", p: "yǒu", m: "có", cat: "Động từ", ex: "我有钱。", exm: "Tôi có tiền." },
+      { c: "没有", p: "méiyǒu", m: "không có", cat: "Động từ", ex: "我没有。", exm: "Tôi không có." },
+      { c: "在", p: "zài", m: "ở, đang", cat: "Động từ", ex: "我在家。", exm: "Tôi ở nhà." },
+      { c: "去", p: "qù", m: "đi", cat: "Động từ", ex: "去北京", exm: "Đi Bắc Kinh" },
+      { c: "来", p: "lái", m: "đến", cat: "Động từ", ex: "你来吗？", exm: "Bạn đến không?" },
+      { c: "回", p: "huí", m: "về, quay lại", cat: "Động từ", ex: "回家", exm: "Về nhà" },
+      { c: "想", p: "xiǎng", m: "muốn, nhớ, nghĩ", cat: "Động từ", ex: "我想你。", exm: "Anh nhớ em." },
+      { c: "要", p: "yào", m: "cần, muốn (mạnh hơn)", cat: "Động từ", ex: "我要这个。", exm: "Tôi lấy cái này." },
+      { c: "能", p: "néng", m: "có thể", cat: "Động từ", ex: "你能来吗？", exm: "Bạn có thể đến không?" },
+      { c: "会", p: "huì", m: "biết (qua học tập), sẽ", cat: "Động từ", ex: "我会说一点。", exm: "Tôi biết nói một chút." },
+      { c: "爱", p: "ài", m: "yêu, thích", cat: "Động từ", ex: "我爱你。", exm: "Anh yêu em." },
+      { c: "喜欢", p: "xǐhuan", m: "thích", cat: "Động từ", ex: "我喜欢吃这个。", exm: "Tôi thích ăn món này." },
+      { c: "看", p: "kàn", m: "nhìn, xem, đọc", cat: "Động từ", ex: "看电影", exm: "Xem phim" },
+      { c: "听", p: "tīng", m: "nghe", cat: "Động từ", ex: "听懂了吗？", exm: "Nghe hiểu chưa?" },
+      { c: "说", p: "shuō", m: "nói", cat: "Động từ", ex: "说中文", exm: "Nói tiếng Trung" },
+      { c: "读", p: "dú", m: "đọc thành tiếng", cat: "Động từ", ex: "跟我读", exm: "Đọc theo tôi" },
+      { c: "写", p: "xiě", m: "viết", cat: "Động từ", ex: "不会写", exm: "Không biết viết" },
+      { c: "做", p: "zuò", m: "làm", cat: "Động từ", ex: "你在做什么？", exm: "Bạn đang làm gì thế?" },
+      { c: "坐", p: "zuò", m: "ngồi, đi (xe)", cat: "Động từ", ex: "坐下", exm: "Ngồi xuống" },
+      { c: "住", p: "zhù", m: "sống, ở", cat: "Động từ", ex: "我住河内。", exm: "Tôi sống ở Hà Nội." },
+      { c: "睡", p: "shuì", m: "ngủ", cat: "Động từ", ex: "我去睡觉了。", exm: "Tôi đi ngủ đây." },
+      { c: "叫", p: "jiào", m: "gọi là, tên là", cat: "Động từ", ex: "我叫阿豪。", exm: "Tôi tên Hào." },
+      { c: "认识", p: "rènshi", m: "quen biết", cat: "Động từ", ex: "很高兴认识你。", exm: "Rất vui được quen bạn." },
+      { c: "学习", p: "xuéxí", m: "học tập", cat: "Động từ", ex: "学习汉语", exm: "Học tiếng Trung" },
+      { c: "工作", p: "gōngzuò", m: "làm việc", cat: "Động từ", ex: "去工作", exm: "Đi làm" },
+      { c: "开", p: "kāi", m: "mở, lái (xe)", cat: "Động từ", ex: "开门", exm: "Mở cửa" },
+      { c: "打电话", p: "dǎ diànhuà", m: "gọi điện thoại", cat: "Động từ", ex: "给你打电话", exm: "Gọi điện cho bạn" },
+      { c: "下雨", p: "xià yǔ", m: "mưa", cat: "Động từ", ex: "下雨了", exm: "Mưa rồi" },
+      { c: "看见", p: "kànjiàn", m: "nhìn thấy", cat: "Động từ", ex: "我看见了。", exm: "Tôi nhìn thấy rồi." },
+
+      // Địa điểm & Phương hướng
+      { c: "家", p: "jiā", m: "nhà", cat: "Địa điểm", ex: "回家", exm: "Về nhà" },
+      { c: "学校", p: "xuéxiào", m: "trường học", cat: "Địa điểm", ex: "在学校", exm: "Ở trường" },
+      { c: "医院", p: "yīyuàn", m: "bệnh viện", cat: "Địa điểm", ex: "去医院", exm: "Đi bệnh viện" },
+      { c: "火车站", p: "huǒchēzhàn", m: "ga tàu", cat: "Địa điểm", ex: "去火车站", exm: "Ra ga tàu" },
+      { c: "中国", p: "Zhōngguó", m: "Trung Quốc", cat: "Địa điểm", ex: "去中国", exm: "Đi Trung Quốc" },
+      { c: "北京", p: "Běijīng", m: "Bắc Kinh", cat: "Địa điểm", ex: "在北京", exm: "Ở Bắc Kinh" },
+      { c: "上", p: "shàng", m: "trên, lên", cat: "Địa điểm", ex: "桌子上", exm: "Trên bàn" },
+      { c: "下", p: "xià", m: "dưới, xuống", cat: "Địa điểm", ex: "下面", exm: "Bên dưới" },
+      { c: "前", p: "qián", m: "trước", cat: "Địa điểm", ex: "前面", exm: "Phía trước" },
+      { c: "后", p: "hòu", m: "sau", cat: "Địa điểm", ex: "后面", exm: "Phía sau" },
+      { c: "里", p: "lǐ", m: "bên trong", cat: "Địa điểm", ex: "家里", exm: "Trong nhà" },
+
+      // Đồ vật & Phương tiện
+      { c: "出租车", p: "chūzūchē", m: "taxi", cat: "Đồ vật", ex: "坐出租车", exm: "Đi taxi" },
+      { c: "飞机", p: "fēijī", m: "máy bay", cat: "Đồ vật", ex: "坐飞机", exm: "Đi máy bay" },
+      { c: "电脑", p: "diànnǎo", m: "máy tính", cat: "Đồ vật", ex: "我的电脑", exm: "Máy tính của tôi" },
+      { c: "电视", p: "diànshì", m: "tivi", cat: "Đồ vật", ex: "看电视", exm: "Xem tivi" },
+      { c: "电影", p: "diànyǐng", m: "phim ảnh", cat: "Đồ vật", ex: "看电影", exm: "Xem phim" },
+      { c: "书", p: "shū", m: "sách", cat: "Đồ vật", ex: "看书", exm: "Đọc sách" },
+      { c: "衣服", p: "yīfu", m: "quần áo", cat: "Đồ vật", ex: "买衣服", exm: "Mua quần áo" },
+      { c: "桌子", p: "zhuōzi", m: "cái bàn", cat: "Đồ vật", ex: "桌子上", exm: "Trên bàn" },
+      { c: "椅子", p: "yǐzi", m: "cái ghế", cat: "Đồ vật", ex: "椅子上", exm: "Trên ghế" },
+      { c: "猫", p: "māo", m: "con mèo", cat: "Đồ vật", ex: "小猫", exm: "Mèo con" },
+      { c: "狗", p: "gǒu", m: "con chó", cat: "Đồ vật", ex: "小狗", exm: "Chó con" },
+      { c: "天气", p: "tiānqì", m: "thời tiết", cat: "Đồ vật", ex: "天气很好", exm: "Thời tiết rất đẹp" },
+      { c: "汉语", p: "Hànyǔ", m: "tiếng Trung", cat: "Đồ vật", ex: "学汉语", exm: "Học tiếng Trung" },
+      { c: "字", p: "zì", m: "chữ (chữ Hán)", cat: "Đồ vật", ex: "汉字", exm: "Chữ Hán" },
+
+      // Tính từ & Phó từ hay dùng
+      { c: "好", p: "hǎo", m: "tốt, khỏe, ngon", cat: "Tính từ", ex: "很好", exm: "Rất tốt" },
+      { c: "大", p: "dà", m: "to, lớn", cat: "Tính từ", ex: "太大了", exm: "To quá rồi" },
+      { c: "小", p: "xiǎo", m: "nhỏ", cat: "Tính từ", ex: "太小了", exm: "Nhỏ quá" },
+      { c: "多", p: "duō", m: "nhiều", cat: "Tính từ", ex: "很多", exm: "Rất nhiều" },
+      { c: "少", p: "shǎo", m: "ít", cat: "Tính từ", ex: "太少了", exm: "Ít quá" },
+      { c: "冷", p: "lěng", m: "lạnh", cat: "Tính từ", ex: "很冷", exm: "Rất lạnh" },
+      { c: "热", p: "rè", m: "nóng", cat: "Tính từ", ex: "很热", exm: "Rất nóng" },
+      { c: "高兴", p: "gāoxìng", m: "vui mừng", cat: "Tính từ", ex: "很高兴", exm: "Rất vui" },
+      { c: "漂亮", p: "piàoliang", m: "đẹp, xinh", cat: "Tính từ", ex: "很漂亮", exm: "Rất xinh" },
+      { c: "很", p: "hěn", m: "rất", cat: "Tính từ", ex: "很好", exm: "Rất tốt" },
+      { c: "太", p: "tài", m: "quá, lắm", cat: "Tính từ", ex: "太贵了", exm: "Đắt quá rồi" },
+      { c: "都", p: "dōu", m: "đều", cat: "Tính từ", ex: "我们都去", exm: "Chúng tôi đều đi" },
+      { c: "不", p: "bù", m: "không (phủ định)", cat: "Tính từ", ex: "不好", exm: "Không tốt" },
+      { c: "没", p: "méi", m: "chưa, không (quá khứ)", cat: "Tính từ", ex: "没去", exm: "Chưa/không đi" },
+      { c: "一点儿", p: "yìdiǎnr", m: "một chút", cat: "Tính từ", ex: "一点儿", exm: "Một chút xíu" },
+      { c: "的", p: "de", m: "của (sở hữu)", cat: "Tính từ", ex: "我的", exm: "Của tôi" },
+      { c: "了", p: "le", m: "rồi (đã xảy ra/thay đổi)", cat: "Tính từ", ex: "吃饭了", exm: "Ăn cơm rồi" },
+      { c: "吗", p: "ma", m: "không? (câu hỏi)", cat: "Tính từ", ex: "好吗？", exm: "Được không?" },
+      { c: "呢", p: "ne", m: "còn... thì sao?", cat: "Tính từ", ex: "你呢？", exm: "Còn bạn thì sao?" },
+      { c: "和", p: "hé", m: "và, với", cat: "Tính từ", ex: "我和你", exm: "Tôi và bạn" },
+
+      // Giao tiếp nhanh
+      { c: "谢谢", p: "xièxie", m: "cảm ơn", cat: "Giao tiếp", ex: "谢谢你！", exm: "Cảm ơn bạn!" },
+      { c: "不客气", p: "bú kèqi", m: "không có gì", cat: "Giao tiếp", ex: "不客气。", exm: "Đừng khách sáo." },
+      { c: "对不起", p: "duìbuqǐ", m: "xin lỗi", cat: "Giao tiếp", ex: "对不起！", exm: "Xin lỗi nhé!" },
+      { c: "没关系", p: "méi guānxi", m: "không sao đâu", cat: "Giao tiếp", ex: "没关系。", exm: "Không có gì đâu." },
+      { c: "再见", p: "zàijiàn", m: "tạm biệt", cat: "Giao tiếp", ex: "再见！", exm: "Tạm biệt!" },
+      { c: "请", p: "qǐng", m: "mời, xin vui lòng", cat: "Giao tiếp", ex: "请进", exm: "Mời vào" },
+      { c: "喂", p: "wèi", m: "alo (nghe điện thoại)", cat: "Giao tiếp", ex: "喂，你好！", exm: "Alo, xin chào!" }
+    ];
+
+    const PHRASES = [
+      { c: "你好！", p: "Nǐ hǎo!", m: "Xin chào!", cat: "Chào hỏi" },
+      { c: "你吃了吗？", p: "Nǐ chī le ma?", m: "Ăn cơm chưa? (Câu chào cực phổ biến)", cat: "Chào hỏi" },
+      { c: "你叫什么名字？", p: "Nǐ jiào shénme míngzi?", m: "Bạn tên là gì?", cat: "Chào hỏi" },
+      { c: "我是越南人。", p: "Wǒ shì Yuènán rén.", m: "Tôi là người Việt Nam.", cat: "Chào hỏi" },
+      { c: "我会说一点中文。", p: "Wǒ huì shuō yìdiǎn Zhōngwén.", m: "Tôi biết nói một chút tiếng Trung.", cat: "Chào hỏi" },
+      { c: "不好意思。", p: "Bù hǎoyìsi.", m: "Ngại quá / Xin lỗi nhẹ (khi nhờ vả, lách qua)", cat: "Chào hỏi" },
+      { c: "没关系。", p: "Méi guānxi.", m: "Không sao đâu.", cat: "Chào hỏi" },
+
+      { c: "听不懂。", p: "Tīng bù dǒng.", m: "Nghe không hiểu.", cat: "Cứu cánh" },
+      { c: "请说慢一点。", p: "Qǐng shuō màn yìdiǎn.", m: "Làm ơn nói chậm một chút.", cat: "Cứu cánh" },
+      { c: "再说一遍。", p: "Zài shuō yí biàn.", m: "Nói lại lần nữa đi.", cat: "Cứu cánh" },
+      { c: "这个中文怎么说？", p: "Zhège Zhōngwén zěnme shuō?", m: "Cái này tiếng Trung nói sao?", cat: "Cứu cánh" },
+      { c: "真的吗？", p: "Zhēn de ma?", m: "Thật không đấy?", cat: "Cứu cánh" },
+      { c: "没问题。", p: "Méi wèntí.", m: "Không vấn đề gì / Ok luôn.", cat: "Cứu cánh" },
+
+      { c: "我饿了。", p: "Wǒ è le.", m: "Tôi đói rồi.", cat: "Ăn uống" },
+      { c: "你想吃什么？", p: "Nǐ xiǎng chī shénme?", m: "Bạn/em muốn ăn gì?", cat: "Ăn uống" },
+      { c: "随便。", p: "Suíbiàn.", m: "Sao cũng được / Tùy.", cat: "Ăn uống" },
+      { c: "这个很好吃。", p: "Zhège hěn hǎochī.", m: "Cái này ngon lắm.", cat: "Ăn uống" },
+      { c: "不要辣。", p: "Bú yào là.", m: "Không cay nhé.", cat: "Ăn uống" },
+      { c: "买单！", p: "Mǎidān!", m: "Tính tiền!", cat: "Ăn uống" },
+
+      { c: "这个多少钱？", p: "Zhège duōshao qián?", m: "Cái này bao nhiêu tiền?", cat: "Mua sắm" },
+      { c: "太贵了！", p: "Tài guì le!", m: "Đắt quá rồi!", cat: "Mua sắm" },
+      { c: "便宜一点吧。", p: "Piányi yìdiǎn ba.", m: "Bớt chút đi.", cat: "Mua sắm" },
+      { c: "我要这个。", p: "Wǒ yào zhège.", m: "Tôi lấy cái này.", cat: "Mua sắm" },
+      { c: "可以刷卡吗？", p: "Kěyǐ shuākǎ ma?", m: "Có quẹt thẻ được không?", cat: "Mua sắm" },
+
+      { c: "洗手间在哪儿？", p: "Xǐshǒujiān zài nǎr?", m: "Nhà vệ sinh ở đâu?", cat: "Đi lại" },
+      { c: "你在哪儿？", p: "Nǐ zài nǎr?", m: "Bạn đang ở đâu?", cat: "Đi lại" },
+      { c: "我在路上。", p: "Wǒ zài lùshang.", m: "Tôi đang trên đường.", cat: "Đi lại" },
+      { c: "等我一下。", p: "Děng wǒ yíxià.", m: "Chờ tôi một chút.", cat: "Đi lại" },
+      { c: "走吧！", p: "Zǒu ba!", m: "Đi thôi!", cat: "Đi lại" },
+      { c: "晚安！", p: "Wǎn'ān!", m: "Chúc ngủ ngon!", cat: "Hàng ngày" }
+    ];
+
+    const DIALOGUES = [
+      {
+        title: "1. Chào hỏi & Nhắn tin hàng ngày",
+        lines: [
+          { r: "A", c: "你在做什么？", p: "Nǐ zài zuò shénme?", m: "Đang làm gì thế?" },
+          { r: "B", c: "我在学习汉语。", p: "Wǒ zài xuéxí Hànyǔ.", m: "Tôi đang học tiếng Trung." },
+          { r: "A", c: "你饿了吗？", p: "Nǐ è le ma?", m: "Đói chưa?" },
+          { r: "B", c: "饿了，我们去吃饭吧！", p: "È le, wǒmen qù chīfàn ba!", m: "Đói rồi, đi ăn thôi!" }
+        ]
+      },
+      {
+        title: "2. Hỏi đường & Hẹn gặp",
+        lines: [
+          { r: "A", c: "喂，你在哪儿？", p: "Wèi, nǐ zài nǎr?", m: "Alo, đang ở đâu thế?" },
+          { r: "B", c: "我在家里，马上出去。", p: "Wǒ zài jiā lǐ, mǎshàng chūqù.", m: "Đang ở nhà, ra ngay đây." },
+          { r: "A", c: "几点到？", p: "Jǐ diǎn dào?", m: "Mấy giờ tới?" },
+          { r: "B", c: "等我十分钟。", p: "Děng wǒ shí fēnzhōng.", m: "Chờ tôi 10 phút." }
+        ]
+      },
+      {
+        title: "3. Mua hàng & Mặc cả",
+        lines: [
+          { r: "A", c: "老板，这个多少钱？", p: "Lǎobǎn, zhège duōshao qián?", m: "Chủ quán ơi, cái này bao nhiêu tiền?" },
+          { r: "B", c: "五十块。", p: "Wǔshí kuài.", m: "50 tệ." },
+          { r: "A", c: "太贵了！便宜一点吧。", p: "Tài guì le! Piányi yìdiǎn ba.", m: "Đắt quá! Bớt chút đi." },
+          { r: "B", c: "好吧，四十块。", p: "Hǎo ba, sìshí kuài.", m: "Thôi được, 40 tệ." }
+        ]
+      },
+      {
+        title: "4. Gọi món ở quán ăn",
+        lines: [
+          { r: "A", c: "你想吃什么？", p: "Nǐ xiǎng chī shénme?", m: "Bạn muốn ăn gì?" },
+          { r: "B", c: "随便，不要辣就行。", p: "Suíbiàn, bú yào là jiù xíng.", m: "Gì cũng được, không cay là được." },
+          { r: "A", c: "好，再来一杯水。", p: "Hǎo, zài lái yì bēi shuǐ.", m: "Ok, thêm một cốc nước nữa." },
+          { r: "B", c: "没问题。", p: "Méi wèntí.", m: "Không vấn đề." }
+        ]
+      },
+      {
+        title: "5. Nghe không kịp (Cứu cánh)",
+        lines: [
+          { r: "A", c: "（说得很快）...", p: "(Nói rất nhanh)...", m: "(Người kia nói quá nhanh)" },
+          { r: "B", c: "对不起，我听不懂。", p: "Duìbuqǐ, wǒ tīng bù dǒng.", m: "Xin lỗi, tôi nghe không hiểu." },
+          { r: "B", c: "请说慢一点，好吗？", p: "Qǐng shuō màn yìdiǎn, hǎo ma?", m: "Làm ơn nói chậm chút, được không?" },
+          { r: "A", c: "好的，没问题！", p: "Hǎo de, méi wèntí!", m: "Được chứ, không vấn đề!" }
+        ]
+      }
+    ];
+
+    // --- STATE ---
+    let learnedSet = new Set(JSON.parse(localStorage.getItem("hsk1_learned") || "[]"));
+    let activeVocabCat = "Tất cả";
+    let activePhraseCat = "Tất cả";
+    let quizMode = "listen";
+    let currentQuiz = null;
+
+    // --- SPEECH ---
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("audioWarn").style.display = "block";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-CN";
+      utter.rate = parseFloat(document.getElementById("speechRate").value || "0.8");
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang.includes("zh") || v.lang.includes("CN"));
+      if (zhVoice) utter.voice = zhVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // --- NAV ---
+    function switchTab(btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (btn.dataset.tab === "tab-quiz" && !currentQuiz) nextQuiz();
+    }
+
+    function togglePinyin() {
+      document.body.classList.toggle("hide-pinyin");
+      const btn = document.getElementById("togglePinyinBtn");
+      const hidden = document.body.classList.contains("hide-pinyin");
+      btn.textContent = hidden ? "Hiện Pinyin" : "Ẩn Pinyin";
+      btn.classList.toggle("on", hidden);
+    }
+
+    // --- RENDER PINYIN ---
+    function renderSoundPairs() {
+      const container = document.getElementById("soundPairsList");
+      container.innerHTML = SOUND_PAIRS.map(pair => `
+        <div class="sound-pair">
+          ${pair.map(item => `
+            <button class="sound-btn" onclick="speak('${item.word}')">
+              <strong>${item.word} (${item.pinyin})</strong>
+              <span>${item.label}</span>
+              <span>${item.note}</span>
+            </button>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    // --- RENDER VOCAB ---
+    function renderVocabChips() {
+      const cats = ["Tất cả", ...new Set(VOCAB.map(v => v.cat))];
+      document.getElementById("vocabChips").innerHTML = cats.map(cat => `
+        <button class="chip ${cat === activeVocabCat ? 'active' : ''}" onclick="setVocabCat('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function setVocabCat(cat) {
+      activeVocabCat = cat;
+      renderVocabChips();
+      renderVocab();
+    }
+
+    function toggleLearned(word) {
+      if (learnedSet.has(word)) learnedSet.delete(word);
+      else learnedSet.add(word);
+      localStorage.setItem("hsk1_learned", JSON.stringify([...learnedSet]));
+      renderVocab();
+    }
+
+    function updateProgress() {
+      const total = VOCAB.length;
+      const done = VOCAB.filter(v => learnedSet.has(v.c)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("vocabProgressFill").style.width = pct + "%";
+      document.getElementById("vocabProgressText").textContent = `${done} / ${total} đã thuộc`;
+    }
+
+    function renderVocab() {
+      const q = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const filtered = VOCAB.filter(v => {
+        const matchCat = activeVocabCat === "Tất cả" || v.cat === activeVocabCat;
+        const matchQ = !q || v.c.includes(q) || v.p.toLowerCase().includes(q) || v.m.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("vocabList").innerHTML = filtered.map(v => {
+        const isDone = learnedSet.has(v.c);
+        return `
+          <div class="card ${isDone ? 'learned' : ''}">
+            <div class="vocab-row">
+              <div>
+                <div class="hanzi">${v.c}</div>
+                <div class="pinyin" onclick="this.classList.toggle('reveal')">${v.p}</div>
+                <div class="meaning">${v.m}</div>
+                <span class="badge">${v.cat}</span>
+              </div>
+              <div class="card-actions">
+                <button class="icon-btn speak" title="Nghe" onclick="speak('${v.c.replace(' / 号', '')}')">🔊</button>
+                <button class="icon-btn mic" title="Đánh giá phát âm" onclick="openPronModal('${v.c.replace(' / 号', '')}', '${v.p.replace(/'/g, "\'")}', '${v.m.replace(/'/g, "\'")}')">🎙️</button>
+                <button class="icon-btn check ${isDone ? 'done' : ''}" title="Đã thuộc" onclick="toggleLearned('${v.c}')">✓</button>
+              </div>
+            </div>
+            <div class="example-box">
+              <div><strong>${v.ex}</strong><br><span style="color:var(--muted);">${v.exm}</span></div>
+              <button class="icon-btn speak" onclick="speak('${v.ex}')">🔊</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateProgress();
+    }
+
+    document.getElementById("vocabSearch").addEventListener("input", renderVocab);
+
+    // --- RENDER PHRASES ---
+    function renderPhraseChips() {
+      const cats = ["Tất cả", ...new Set(PHRASES.map(p => p.cat))];
+      document.getElementById("phraseChips").innerHTML = cats.map(cat => `
+        <button class="chip ${cat === activePhraseCat ? 'active' : ''}" onclick="setPhraseCat('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function setPhraseCat(cat) {
+      activePhraseCat = cat;
+      renderPhraseChips();
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const filtered = PHRASES.filter(p => activePhraseCat === "Tất cả" || p.cat === activePhraseCat);
+      document.getElementById("phrasesList").innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="vocab-row">
+            <div>
+              <div class="hanzi" style="font-size:1.3rem;">${item.c}</div>
+              <div class="pinyin" onclick="this.classList.toggle('reveal')">${item.p}</div>
+              <div class="meaning">${item.m}</div>
+              <span class="badge">${item.cat}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="icon-btn speak" onclick="speak('${item.c}')">🔊</button>
+              <button class="icon-btn mic" title="Đánh giá phát âm" onclick="openPronModal('${item.c}', '${item.p.replace(/'/g, "\'")}', '${item.m.replace(/'/g, "\'")}')">🎙️</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- RENDER DIALOGUES ---
+    function renderDialogues() {
+      document.getElementById("dialoguesList").innerHTML = DIALOGUES.map(d => `
+        <div class="card">
+          <h3 style="font-size:0.98rem; color:var(--primary); margin-bottom:8px;">${d.title}</h3>
+          ${d.lines.map(l => `
+            <div class="dialogue-line">
+              <div>
+                <span class="role-badge ${l.r === 'A' ? 'role-a' : 'role-b'}">Vai ${l.r}</span>
+                <div style="font-size:1.15rem; font-weight:700;">${l.c}</div>
+                <div class="pinyin" style="font-size:0.86rem;" onclick="this.classList.toggle('reveal')">${l.p}</div>
+                <div style="font-size:0.84rem; color:var(--muted);">${l.m}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <button class="icon-btn speak" onclick="speak('${l.c.replace(/[（）().]/g, '')}')">🔊</button>
+                <button class="icon-btn mic" title="Đánh giá phát âm" onclick="openPronModal('${l.c.replace(/[（）().]/g, '')}', '${l.p.replace(/'/g, "\'")}', '${l.m.replace(/'/g, "\'")}')">🎙️</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    // --- QUIZ ---
+    function setQuizMode(mode) {
+      quizMode = mode;
+      document.getElementById("modeListen").classList.toggle("on", mode === "listen");
+      document.getElementById("modeRead").classList.toggle("on", mode === "read");
+      nextQuiz();
+    }
+
+    function nextQuiz() {
+      const target = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+      const others = [];
+      while (others.length < 3) {
+        const cand = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+        if (cand.c !== target.c && !others.some(o => o.c === cand.c)) {
+          others.push(cand);
+        }
+      }
+      const options = [target, ...others].sort(() => Math.random() - 0.5);
+      currentQuiz = { target, options, answered: false };
+      renderQuiz();
+      if (quizMode === "listen") {
+        speak(target.c.replace(" / 号", ""));
+      }
+    }
+
+    function renderQuiz() {
+      const q = currentQuiz;
+      const box = document.getElementById("quizContainer");
+      const promptHtml = quizMode === "listen"
+        ? `<div style="color:var(--muted); font-size:0.9rem;">Bấm loa để nghe và chọn nghĩa đúng</div>
+           <button class="primary-btn" style="margin-top:12px;" onclick="speak('${q.target.c.replace(' / 号', '')}')">🔊 Nghe lại</button>`
+        : `<div style="color:var(--muted); font-size:0.85rem;">Chữ này nghĩa là gì?</div>
+           <div class="quiz-hanzi">${q.target.c}</div>`;
+
+      box.innerHTML = `
+        ${promptHtml}
+        <div class="quiz-options">
+          ${q.options.map((opt, idx) => `
+            <button class="quiz-opt" id="opt-${idx}" onclick="answerQuiz(${idx})">${opt.m}</button>
+          `).join("")}
+        </div>
+        <div id="quizFeedback" style="margin-top:14px; font-size:0.9rem; min-height:22px;"></div>
+        <button class="primary-btn" style="background:var(--surface-hover); color:var(--text);" onclick="nextQuiz()">Câu tiếp theo →</button>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (currentQuiz.answered) return;
+      currentQuiz.answered = true;
+      const chosen = currentQuiz.options[idx];
+      const correct = currentQuiz.target;
+      const btn = document.getElementById(`opt-${idx}`);
+      const fb = document.getElementById("quizFeedback");
+
+      if (chosen.c === correct.c) {
+        btn.classList.add("correct");
+        fb.innerHTML = `<span style="color:var(--success); font-weight:700;">Chuẩn!</span> ${correct.c} (${correct.p}) — ${correct.m}`;
+      } else {
+        btn.classList.add("wrong");
+        currentQuiz.options.forEach((o, i) => {
+          if (o.c === correct.c) document.getElementById(`opt-${i}`).classList.add("correct");
+        });
+        fb.innerHTML = `<span style="color:var(--accent); font-weight:700;">Sai rồi!</span> Đáp án: <strong>${correct.c}</strong> (${correct.p}) — ${correct.m}`;
+      }
+      speak(correct.c.replace(" / 号", ""));
+    }
+
+
+    // --- PRONUNCIATION CHECKER ---
+    let currentPronTarget = { c: "", p: "", m: "" };
+    let recognition = null;
+    let isListening = false;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function openPronModal(hanzi, pinyin, meaning) {
+      currentPronTarget = { c: hanzi, p: pinyin, m: meaning };
+      document.getElementById("pronTargetHanzi").textContent = hanzi;
+      document.getElementById("pronTargetPinyin").textContent = pinyin;
+      document.getElementById("pronTargetMeaning").textContent = meaning;
+      document.getElementById("pronResultArea").style.display = "none";
+      document.getElementById("pronUnsupported").style.display = SpeechRecognition ? "none" : "block";
+      document.getElementById("pronModal").classList.add("open");
+    }
+
+    function closePronModal() {
+      stopRecognition();
+      document.getElementById("pronModal").classList.remove("open");
+    }
+
+    function stopRecognition() {
+      if (recognition && isListening) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      isListening = false;
+      const btn = document.getElementById("micBigBtn");
+      btn.classList.remove("listening");
+      document.getElementById("micBtnText").textContent = "Bấm để nói theo";
+    }
+
+    function toggleRecognition() {
+      if (!SpeechRecognition) {
+        document.getElementById("pronUnsupported").style.display = "block";
+        return;
+      }
+      if (isListening) {
+        stopRecognition();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "zh-CN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById("micBigBtn").classList.add("listening");
+        document.getElementById("micBtnText").textContent = "Đang nghe... (bấm để dừng)";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        evaluatePronunciation(currentPronTarget.c, transcript);
+      };
+
+      recognition.onerror = (event) => {
+        document.getElementById("pronResultArea").style.display = "block";
+        document.getElementById("pronScorePill").className = "score-pill score-low";
+        document.getElementById("pronScorePill").textContent = "Không nghe rõ";
+        document.getElementById("pronExpectedDiff").textContent = currentPronTarget.c;
+        document.getElementById("pronHeardVal").textContent = "—";
+        document.getElementById("pronAdvice").textContent = "Lỗi micro (" + event.error + "). Kiểm tra lại quyền micro hoặc nói gần hơn chút.";
+      };
+
+      recognition.onend = () => {
+        stopRecognition();
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        stopRecognition();
+      }
+    }
+
+    function normalizeZh(str) {
+      return str.replace(/[\s，。！？、,.!?（）()《》“”"']/g, "");
+    }
+
+    function evaluatePronunciation(expectedRaw, heardRaw) {
+      const exp = normalizeZh(expectedRaw);
+      const hrd = normalizeZh(heardRaw);
+
+      let matches = 0;
+      const diffHtml = [...exp].map((ch) => {
+        if (hrd.includes(ch)) {
+          matches++;
+          return `<span class="char-ok">${ch}</span>`;
+        }
+        return `<span class="char-bad">${ch}</span>`;
+      }).join("");
+
+      const score = exp.length ? Math.round((matches / exp.length) * 100) : 0;
+
+      document.getElementById("pronResultArea").style.display = "block";
+      document.getElementById("pronExpectedDiff").innerHTML = diffHtml;
+      document.getElementById("pronHeardVal").textContent = hrd || "(trống)";
+
+      const pill = document.getElementById("pronScorePill");
+      const advice = document.getElementById("pronAdvice");
+
+      if (score === 100) {
+        pill.className = "score-pill score-high";
+        pill.textContent = "100% — Chuẩn đét!";
+        advice.textContent = "Máy nhận diện đúng 100% mặt chữ. Ngon lành!";
+      } else if (score >= 60) {
+        pill.className = "score-pill score-mid";
+        pill.textContent = score + "% — Gần chuẩn";
+        advice.textContent = "Chữ tô đỏ là chữ bị lệch thanh điệu hoặc bật hơi/cong lưỡi chưa tới. Bấm 'Nghe mẫu trước' rồi đọc lại đúng chữ đó.";
+      } else {
+        pill.className = "score-pill score-low";
+        pill.textContent = score + "% — Cần sửa lại";
+        advice.textContent = "Đọc chưa khớp với mẫu chuẩn. Mẹo: kiểm tra lại 4 thanh điệu và bật hơi (p/t/k/c/ch/q).";
+      }
+    }
+
+    // INIT
+    renderSoundPairs();
+    renderVocabChips();
+    renderVocab();
+    renderPhraseChips();
+    renderPhrases();
+    renderDialogues();
+  </script>
+
+  <!-- Pronunciation Checker Modal -->
+  <div id="pronModal" class="pron-modal-backdrop" onclick="if(event.target===this) closePronModal()">
+    <div class="pron-modal">
+      <div class="pron-modal-header">
+        <strong style="font-size:1rem;">🎙️ Đánh giá phát âm</strong>
+        <button class="icon-btn" onclick="closePronModal()">✕</button>
+      </div>
+      <div class="pron-target-box">
+        <div id="pronTargetHanzi" style="font-size:1.8rem; font-weight:800;"></div>
+        <div id="pronTargetPinyin" style="color:var(--primary); font-weight:600;"></div>
+        <div id="pronTargetMeaning" style="font-size:0.85rem; color:var(--muted); margin-top:2px;"></div>
+        <button class="toggle-btn" style="margin-top:8px;" onclick="speak(currentPronTarget.c)">🔊 Nghe mẫu trước</button>
+      </div>
+
+      <button id="micBigBtn" class="mic-big-btn" onclick="toggleRecognition()">
+        <span>🎙️</span> <span id="micBtnText">Bấm để nói theo</span>
+      </button>
+
+      <div id="pronResultArea" style="display:none; margin-top:12px;">
+        <div style="text-align:center;">
+          <span id="pronScorePill" class="score-pill"></span>
+        </div>
+        <div class="pron-compare">
+          <div class="pron-col">
+            <div class="label">Chữ chuẩn (đỏ = lệch)</div>
+            <div id="pronExpectedDiff" class="val"></div>
+          </div>
+          <div class="pron-col">
+            <div class="label">Máy nghe được</div>
+            <div id="pronHeardVal" class="val" style="color:#f8fafc;"></div>
+          </div>
+        </div>
+        <div id="pronAdvice" style="font-size:0.84rem; color:#cbd5e1; background:#0f172a; padding:10px 12px; border-radius:10px; border:1px solid var(--border);"></div>
+      </div>
+
+      <div id="pronUnsupported" style="display:none; margin-top:10px; font-size:0.82rem; color:#fde68a; background:rgba(245,158,11,0.15); border:1px solid var(--warning); padding:10px; border-radius:10px;">
+        Trình duyệt này chưa hỗ trợ nhận diện giọng nói Web Speech API (thường do mở file offline hoặc trình duyệt cũ). Để dùng mic chấm phát âm trên iPhone/iPad/PC, mở file bằng <strong>Chrome</strong> hoặc <strong>Safari</strong> (tốt nhất là up lên <strong>GitHub Pages</strong> để có HTTPS).
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
