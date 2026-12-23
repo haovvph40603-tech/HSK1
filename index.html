@@ -651,6 +651,71 @@
       animation: pulse 1s infinite;
     }
 
+
+    /* 23 Initials Grid */
+    .initials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .init-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+    .init-card:active {
+      border-color: var(--primary);
+      transform: scale(0.95);
+    }
+    .init-card.aspirated {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.08);
+    }
+    .init-card.retroflex {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .init-letter {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .init-ex {
+      font-size: 0.78rem;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .init-tag {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+      line-height: 1.1;
+    }
+    .legend-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
   </style>
 </head>
 <body>
@@ -704,7 +769,15 @@
         </div>
       </div>
 
-      <h3 style="font-size:0.95rem; margin:16px 0 10px;">2. Các cặp âm người Việt hay sai nhất</h3>
+      <h3 style="font-size:0.95rem; margin:16px 0 6px;">2. Bảng đủ 23 thanh mẫu chuẩn (Bấm để nghe)</h3>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:var(--accent);"></span>Bật hơi mạnh</span>
+        <span><span class="legend-dot" style="background:var(--warning);"></span>Cong lưỡi</span>
+        <span><span class="legend-dot" style="background:var(--border);"></span>Âm thường</span>
+      </div>
+      <div id="initialsGrid" class="initials-grid"></div>
+
+      <h3 style="font-size:0.95rem; margin:16px 0 10px;">3. Các cặp âm người Việt hay sai nhất</h3>
       <div id="soundPairsList"></div>
 
       <div class="card" style="margin-top:16px;">
@@ -1448,7 +1521,46 @@
       }
     }
 
+
+    const INITIALS_23 = [
+      { l: "b", ex: "八 (bā)", w: "八", tag: "môi, ko bật", cls: "" },
+      { l: "p", ex: "怕 (pà)", w: "怕", tag: "bật hơi", cls: "aspirated" },
+      { l: "m", ex: "妈 (mā)", w: "妈", tag: "âm môi", cls: "" },
+      { l: "f", ex: "发 (fā)", w: "发", tag: "răng-môi", cls: "" },
+      { l: "d", ex: "大 (dà)", w: "大", tag: "ko bật", cls: "" },
+      { l: "t", ex: "他 (tā)", w: "他", tag: "bật hơi", cls: "aspirated" },
+      { l: "n", ex: "你 (nǐ)", w: "你", tag: "đầu lưỡi", cls: "" },
+      { l: "l", ex: "来 (lái)", w: "来", tag: "đầu lưỡi", cls: "" },
+      { l: "g", ex: "狗 (gǒu)", w: "狗", tag: "ko bật", cls: "" },
+      { l: "k", ex: "口 (kǒu)", w: "口", tag: "bật hơi", cls: "aspirated" },
+      { l: "h", ex: "好 (hǎo)", w: "好", tag: "cuống họng", cls: "" },
+      { l: "j", ex: "家 (jiā)", w: "家", tag: "môi dẹt", cls: "" },
+      { l: "q", ex: "去 (qù)", w: "去", tag: "bật hơi", cls: "aspirated" },
+      { l: "x", ex: "小 (xiǎo)", w: "小", tag: "xì nhẹ", cls: "" },
+      { l: "zh", ex: "找 (zhǎo)", w: "找", tag: "cong lưỡi", cls: "retroflex" },
+      { l: "ch", ex: "吃 (chī)", w: "吃", tag: "cong+bật", cls: "aspirated" },
+      { l: "sh", ex: "山 (shān)", w: "山", tag: "cong lưỡi", cls: "retroflex" },
+      { l: "r", ex: "人 (rén)", w: "人", tag: "cong, rung", cls: "retroflex" },
+      { l: "z", ex: "在 (zài)", w: "在", tag: "lưỡi thẳng", cls: "" },
+      { l: "c", ex: "菜 (cài)", w: "菜", tag: "thẳng+bật", cls: "aspirated" },
+      { l: "s", ex: "三 (sān)", w: "三", tag: "lưỡi thẳng", cls: "" },
+      { l: "y", ex: "一 (yī)", w: "一", tag: "âm đệm i", cls: "" },
+      { l: "w", ex: "我 (wǒ)", w: "我", tag: "âm đệm u", cls: "" }
+    ];
+
+    function renderInitials() {
+      const grid = document.getElementById("initialsGrid");
+      grid.innerHTML = INITIALS_23.map(item => `
+        <button class="init-card ${item.cls}" onclick="speak('${item.w}')">
+          <div class="init-letter">${item.l}</div>
+          <div class="init-ex">${item.ex}</div>
+          <span class="init-tag">${item.tag}</span>
+        </button>
+      `).join("");
+    }
+
     // INIT
+    renderInitials();
     renderSoundPairs();
     renderVocabChips();
     renderVocab();
